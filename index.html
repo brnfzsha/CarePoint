@@ -1,0 +1,3873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePoint SD – Ruang Bimbingan & Konseling Anak SD</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+    ============================================= */
+    :root {
+      --rose:      #F7CAC9;
+      --rose-dark: #e8a8a7;
+      --rose-deep: #c47f7e;
+      --serenity:  #92A8D1;
+      --ser-dark:  #6d8ab8;
+      --ser-deep:  #4a6a9e;
+      --white:     #ffffff;
+      --off-white: #fdf8f8;
+      --gray-100:  #f5f5f5;
+      --gray-200:  #e8e8e8;
+      --gray-400:  #9e9e9e;
+      --gray-600:  #5a5a5a;
+      --gray-800:  #2d2d2d;
+      --black:     #1a1a1a;
+      --shadow-sm: 0 2px 8px rgba(146,168,209,.15);
+      --shadow-md: 0 6px 24px rgba(146,168,209,.20);
+      --shadow-lg: 0 16px 48px rgba(146,168,209,.25);
+      --radius:    16px;
+      --radius-sm: 8px;
+      --transition: .3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--gray-800);
+      background: var(--off-white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    /* =============================================
+       UTILITY CLASSES
+    ============================================= */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-pad { padding: 80px 0; }
+    .section-pad-sm { padding: 56px 0; }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--gray-800);
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      color: var(--gray-600);
+      font-size: .95rem;
+      font-weight: 400;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ser-deep);
+      background: rgba(146,168,209,.15);
+      border-radius: 50px;
+      padding: 4px 14px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--serenity), var(--ser-dark));
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(146,168,209,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(146,168,209,.5); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--serenity);
+      color: var(--ser-deep);
+    }
+    .btn-outline:hover { background: var(--serenity); color: var(--white); }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: var(--gray-800);
+      box-shadow: 0 4px 16px rgba(247,202,201,.5);
+    }
+    .btn-rose:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(247,202,201,.6); }
+
+    /* =============================================
+       PAGE MANAGEMENT (SPA-style)
+    ============================================= */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(253,248,248,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(247,202,201,.3);
+      transition: box-shadow var(--transition);
+    }
+    #navbar.scrolled { box-shadow: var(--shadow-md); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--rose), var(--serenity));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+    .nav-logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+    .nav-logo-text span { color: var(--ser-deep); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ser-deep);
+      background: rgba(146,168,209,.12);
+    }
+
+    .nav-cta { margin-left: 8px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--gray-800);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      padding: 16px 24px 24px;
+      gap: 4px;
+    }
+    .mobile-nav a {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .mobile-nav a:hover { background: var(--gray-100); color: var(--ser-deep); }
+    .mobile-nav.open { display: flex; }
+
+    /* =============================================
+       HERO / BANNER
+    ============================================= */
+    .hero {
+      padding-top: 68px;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(233,245,243,.95), transparent 25%),
+                  linear-gradient(160deg, #f9fbff 0%, #eef4fb 50%, #fff3f1 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Decorative blobs */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -80px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(247,202,201,.45) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -90px; left: -30px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(146,168,209,.32) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(247,202,201,.4);
+      border: 1px solid rgba(247,202,201,.7);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin-bottom: 20px;
+    }
+    .hero-badge i { font-size: .7rem; }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      line-height: 1.15;
+      color: var(--gray-800);
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--ser-deep);
+    }
+
+    .hero-desc {
+      color: var(--gray-600);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(146,168,209,.2);
+    }
+    .hero-stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      color: var(--ser-deep);
+    }
+    .hero-stat-label {
+      font-size: .78rem;
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero-illustration {
+      position: relative;
+      width: 100%;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .illust-shape {
+      position: absolute;
+      border-radius: 50%;
+    }
+    .shape-circle-lg {
+      width: 220px;
+      height: 220px;
+      animation: float 6s ease-in-out infinite;
+    }
+    .shape-circle-md {
+      width: 170px;
+      height: 170px;
+      animation: float 5s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+    .shape-rect {
+      width: 140px;
+      height: 90px;
+      border-radius: 30px;
+      animation: float 7s ease-in-out infinite;
+      animation-delay: 2s;
+    }
+
+    .illust-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .illust-icon-group {
+      position: relative;
+      width: min(520px, 100%);
+      aspect-ratio: 1 / 1;
+      background: transparent;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(146, 168, 209, 0.16);
+      overflow: hidden;
+    }
+
+    .image-layer {
+      position: absolute;
+      inset: 0;
+      width: 110%;
+      height: 110%;
+      transition: var(--transition);
+      left: -5%;
+      top: -5%;
+    }
+    .image-layer img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .layer-6 { z-index: 1; }
+    .layer-5 { z-index: 2; animation: drift 10s ease-in-out infinite; }
+    .layer-4 { z-index: 3; animation: sway 9s ease-in-out infinite; }
+    .layer-3 { z-index: 4; animation: float 8s ease-in-out infinite; }
+    .layer-2 { z-index: 5; animation: bounce 8s ease-in-out infinite; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(8px); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .illust-text {
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .illust-main {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ser-deep);
+      margin-bottom: 4px;
+    }
+
+    .illust-sub {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       SERVICES SECTION
+    ============================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid var(--gray-200);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--serenity));
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+    .service-title {
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: 8px;
+      color: var(--gray-800);
+    }
+    .service-desc {
+      font-size: .82rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 16px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--ser-deep);
+    }
+
+    /* =============================================
+       PROGRAMS SECTION
+    ============================================= */
+    .programs-bg { background: linear-gradient(135deg, rgba(247,202,201,.2), rgba(146,168,209,.15)); }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .program-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .program-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    .program-img {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .program-body { padding: 20px; }
+    .program-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .program-date {
+      font-size: .72rem;
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+    .program-dot { color: var(--gray-200); }
+    .program-cat {
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--ser-deep);
+      background: rgba(146,168,209,.12);
+      padding: 2px 10px;
+      border-radius: 50px;
+    }
+    .program-title { font-weight: 600; font-size: .95rem; margin-bottom: 8px; }
+    .program-desc { font-size: .82rem; color: var(--gray-600); line-height: 1.7; }
+
+    /* =============================================
+       NEWS / ANNOUNCEMENTS
+    ============================================= */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+    @media(max-width:768px){ .news-grid { grid-template-columns: 1fr; } }
+
+    .news-main {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .news-main:hover { box-shadow: var(--shadow-md); }
+    .news-main-img {
+      height: 220px;
+      background: linear-gradient(135deg, var(--rose), var(--serenity));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .news-main-body { padding: 24px; }
+
+    .news-list { display: flex; flex-direction: column; gap: 16px; }
+    .news-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+    .news-item:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+    .news-item-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .news-item-title { font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
+    .news-item-date { font-size: .73rem; color: var(--gray-400); }
+
+    /* =============================================
+       LOGIN PAGE
+    ============================================= */
+    .login-page {
+      min-height: 100vh;
+      padding-top: 68px;
+      background: linear-gradient(160deg, #fdf8f8 0%, #f0e8f0 50%, #e8eff8 100%);
+      display: flex;
+      align-items: center;
+    }
+
+    .login-container { max-width: 680px; margin: 0 auto; padding: 40px 24px; }
+
+    .login-header { text-align: center; margin-bottom: 40px; }
+    .login-header h2 { font-family: 'Poppins', sans-serif; font-size: 2rem; margin-bottom: 8px; }
+    .login-header p { color: var(--gray-600); font-size: .9rem; }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .role-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      border: 2px solid var(--gray-200);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .role-card:hover, .role-card.selected {
+      border-color: var(--serenity);
+      background: rgba(146,168,209,.06);
+      box-shadow: var(--shadow-sm);
+    }
+    .role-card.selected { border-color: var(--ser-deep); }
+
+    .role-emoji { font-size: 2.2rem; margin-bottom: 12px; }
+    .role-name { font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+    .role-desc { font-size: .75rem; color: var(--gray-400); }
+
+    .login-form-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+    .login-form-box.visible { display: block; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 8px; color: var(--gray-700); }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: .9rem;
+      color: var(--gray-800);
+      background: var(--off-white);
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--serenity); background: var(--white); }
+
+    .login-btn-full {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--serenity), var(--ser-dark));
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: .95rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .login-btn-full:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* =============================================
+       LAYANAN PAGE
+    ============================================= */
+    .layanan-hero {
+      padding: 100px 0 60px;
+      background: linear-gradient(135deg, rgba(247,202,201,.3), rgba(146,168,209,.2));
+      text-align: center;
+    }
+
+    .bidang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .bidang-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border-left: 4px solid var(--serenity);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .bidang-card:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+    .bidang-card h4 { font-weight: 600; margin-bottom: 8px; }
+    .bidang-card p { font-size: .83rem; color: var(--gray-600); line-height: 1.7; }
+
+    /* Detail layanan accordion */
+    .accordion-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .accordion-header:hover { background: var(--gray-100); }
+    .accordion-header i { transition: var(--transition); color: var(--ser-deep); }
+    .accordion-header.open i { transform: rotate(180deg); }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s ease;
+      padding: 0 24px;
+      font-size: .88rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+    }
+    .accordion-body.open { max-height: 500px; padding: 0 24px 20px; }
+
+    /* =============================================
+       RESOURCES PAGE
+    ============================================= */
+    .resources-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .res-tab {
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: .85rem;
+      font-weight: 600;
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .res-tab.active, .res-tab:hover {
+      background: var(--serenity);
+      border-color: var(--serenity);
+      color: var(--white);
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .resource-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .resource-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .resource-thumb {
+      height: 120px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+    }
+    .resource-type {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ser-deep);
+      margin-bottom: 6px;
+    }
+    .resource-title { font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+    .resource-desc { font-size: .8rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* =============================================
+       TENTANG KAMI PAGE
+    ============================================= */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .team-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      border: 3px solid var(--rose);
+    }
+    .team-name { font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+    .team-role { font-size: .78rem; color: var(--gray-400); }
+
+    .visi-misi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media(max-width:640px){ .visi-misi-grid { grid-template-columns: 1fr; } }
+
+    .vm-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .vm-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .vm-card ul { display: flex; flex-direction: column; gap: 10px; }
+    .vm-card ul li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: .88rem; color: var(--gray-600); line-height: 1.7;
+    }
+    .vm-card ul li::before {
+      content: '✦';
+      color: var(--rose-deep);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 32px;
+    }
+    @media(max-width:768px){ .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(146,168,209,.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ser-deep);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-label { font-size: .75rem; color: var(--gray-400); margin-bottom: 2px; font-weight: 500; }
+    .contact-item-val { font-size: .9rem; font-weight: 500; color: var(--gray-800); }
+
+    .map-container {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      height: 320px;
+    }
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* =============================================
+       DASHBOARD PAGES (Role Views)
+    ============================================= */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 68px);
+    }
+    @media(max-width:768px){
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .dashboard-sidebar { display: none; }
+    }
+
+    .dashboard-sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--gray-200);
+      padding: 24px 0;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    .sidebar-profile {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--gray-200);
+      margin-bottom: 12px;
+    }
+    .sidebar-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--serenity));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+    .sidebar-name { font-weight: 600; font-size: .9rem; }
+    .sidebar-role { font-size: .75rem; color: var(--gray-400); }
+
+    .sidebar-menu { padding: 0 12px; }
+    .sidebar-menu-label {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--gray-400);
+      padding: 16px 8px 6px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: var(--transition);
+      margin-bottom: 2px;
+    }
+    .sidebar-item:hover, .sidebar-item.active {
+      background: rgba(146,168,209,.12);
+      color: var(--ser-deep);
+    }
+    .sidebar-item i { width: 18px; text-align: center; }
+    .sidebar-badge {
+      margin-left: auto;
+      background: var(--rose-dark);
+      color: var(--white);
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 50px;
+    }
+
+    .dashboard-main { padding: 32px; background: var(--gray-100); }
+    .dashboard-main .section-title { margin-bottom: 4px; }
+
+    .dash-welcome {
+      background: linear-gradient(135deg, var(--serenity), var(--ser-deep));
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      color: var(--white);
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .dash-welcome h3 { font-family: 'Poppins', sans-serif; font-size: 1.4rem; margin-bottom: 6px; }
+    .dash-welcome p { font-size: .85rem; opacity: .85; }
+    .dash-welcome-icon { font-size: 3rem; opacity: .3; }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .dash-stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dash-stat-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .dash-stat-num { font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin-bottom: 2px; }
+    .dash-stat-label { font-size: .78rem; color: var(--gray-400); }
+
+    .dash-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .dash-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dash-card h4 { font-weight: 600; font-size: .95rem; margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+    .dash-card h4 i { color: var(--ser-deep); }
+
+    .chat-bubble {
+      background: var(--gray-100);
+      border-radius: 12px 12px 12px 2px;
+      padding: 10px 14px;
+      font-size: .82rem;
+      color: var(--gray-700);
+      margin-bottom: 8px;
+      max-width: 85%;
+    }
+    .chat-bubble.self {
+      background: rgba(146,168,209,.2);
+      border-radius: 12px 12px 2px 12px;
+      margin-left: auto;
+      text-align: right;
+    }
+    .chat-time { font-size: .68rem; color: var(--gray-400); margin-top: 3px; }
+
+    .notif-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: .83rem;
+    }
+    .notif-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--serenity);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .notif-dot.read { background: var(--gray-200); }
+
+    /* Schedule */
+    .schedule-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .sched-time {
+      font-size: .75rem;
+      color: var(--gray-400);
+      width: 70px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .sched-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--serenity);
+      flex-shrink: 0;
+    }
+    .sched-title { font-size: .85rem; font-weight: 500; }
+    .sched-sub { font-size: .75rem; color: var(--gray-400); }
+
+    /* =============================================
+       INTERACTIVE: COMMENT & RATING
+    ============================================= */
+    .interactive-section {
+      background: linear-gradient(135deg, rgba(247,202,201,.2), rgba(146,168,209,.15));
+    }
+
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media(max-width:768px){ .interactive-grid { grid-template-columns: 1fr; } }
+
+    .rating-widget {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .rating-widget h3 { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 8px; }
+    .rating-widget p { font-size: .85rem; color: var(--gray-600); margin-bottom: 24px; }
+
+    .rating-stats {
+      background: linear-gradient(135deg, rgba(146,168,209,.15), rgba(247,202,201,.15));
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .rating-avg {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ser-deep);
+    }
+    .rating-stars {
+      font-size: 1.4rem;
+      color: #f4a900;
+      margin: 6px 0;
+      letter-spacing: 2px;
+    }
+    .rating-count {
+      font-size: .78rem;
+      color: var(--gray-600);
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .star {
+      font-size: 2rem;
+      cursor: pointer;
+      transition: all .2s;
+      color: var(--gray-200);
+      user-select: none;
+    }
+    .star:hover { color: #f4a900; }
+    .star.active { color: #f4a900; }
+
+    .comment-rating-input {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-start;
+    }
+    .star-input {
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: all .2s;
+      color: var(--gray-200);
+      user-select: none;
+    }
+    .star-input:hover { color: #f4a900; }
+    .star-input.active { color: #f4a900; }
+
+    .rating-result {
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--ser-deep);
+      min-height: 24px;
+    }
+
+    .emoji-rating {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .emoji-btn {
+      font-size: 2rem;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 8px;
+      transition: var(--transition);
+      background: transparent;
+      border: 2px solid transparent;
+    }
+    .emoji-btn:hover, .emoji-btn.selected {
+      background: var(--gray-100);
+      border-color: var(--serenity);
+      transform: scale(1.15);
+    }
+
+    .comment-widget {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .comment-widget h3 { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 8px; }
+    .comment-widget p { font-size: .85rem; color: var(--gray-600); margin-bottom: 24px; }
+
+    .comment-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: .88rem;
+      resize: none;
+      outline: none;
+      color: var(--gray-800);
+      background: var(--off-white);
+      transition: var(--transition);
+      margin-bottom: 12px;
+    }
+    .comment-form textarea:focus { border-color: var(--serenity); background: var(--white); }
+
+    .comment-list { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .comment-entry {
+      background: var(--gray-100);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: .85rem;
+      animation: slideIn .3s ease;
+      position: relative;
+    }
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .comment-author { font-weight: 600; font-size: .8rem; color: var(--ser-deep); }
+    .comment-time { font-size: .72rem; color: var(--gray-400); }
+    .comment-rating {
+      font-size: .95rem;
+      color: #f4a900;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .comment-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .comment-btn {
+      font-size: .7rem;
+      padding: 4px 8px;
+      background: rgba(146,168,209,.15);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--ser-deep);
+      font-weight: 600;
+    }
+    .comment-btn:hover {
+      background: rgba(146,168,209,.25);
+      transform: translateY(-1px);
+    }
+    .comment-btn.delete:hover {
+      background: rgba(244,74,89,.2);
+      color: #f44a59;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--gray-800);
+      color: rgba(255,255,255,.8);
+      padding: 56px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    @media(max-width:768px){
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media(max-width:480px){
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer-logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-desc {
+      font-size: .83rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 20px;
+    }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      color: rgba(255,255,255,.6);
+      transition: var(--transition);
+    }
+    .footer-social a:hover { background: var(--serenity); color: var(--white); }
+
+    .footer-col h5 {
+      color: var(--white);
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: .02em;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li {
+      font-size: .82rem;
+      color: rgba(255,255,255,.5);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .footer-col ul li:hover { color: var(--rose); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      font-size: .78rem;
+      color: rgba(255,255,255,.3);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =============================================
+       SCROLL TO TOP
+    ============================================= */
+    #scroll-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--serenity), var(--ser-dark));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 999;
+    }
+    #scroll-top.visible { opacity: 1; pointer-events: all; }
+    #scroll-top:hover { transform: translateY(-3px); }
+
+    /* =============================================
+       RESPONSIVE TWEAKS
+    ============================================= */
+    @media(max-width:900px){
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { display: none; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+    }
+    @media(max-width:768px){
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .section-pad { padding: 56px 0; }
+    }
+
+    /* =============================================
+       PAGE TRANSITIONS
+    ============================================= */
+    .page { animation: fadeIn .35s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       MISC
+    ============================================= */
+    .center-text { text-align: center; }
+    .divider { height: 1px; background: var(--gray-200); margin: 40px 0; }
+    .mt-4 { margin-top: 16px; }
+    .mt-8 { margin-top: 32px; }
+
+    .kebijakan-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      font-size: .88rem;
+      color: var(--gray-600);
+      line-height: 1.9;
+    }
+    .kebijakan-box h4 {
+      color: var(--gray-800);
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+    .kebijakan-box h4:first-child { margin-top: 0; }
+
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" onclick="showPage('home')">
+        <div class="nav-logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <span class="nav-logo-text">CarePoint <span>SD</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a onclick="showPage('home')" data-page="home">Beranda</a></li>
+        <li><a onclick="showPage('layanan')" data-page="layanan">Layanan BK</a></li>
+        <li><a onclick="showPage('resources')" data-page="resources">Resources</a></li>
+        <li><a onclick="showPage('tentang')" data-page="tentang">Tentang Kami</a></li>
+      </ul>
+
+      <a class="btn btn-primary nav-cta" onclick="showPage('login')">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk
+      </a>
+
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a onclick="showPage('home');toggleMobileNav()">🏠 Beranda</a>
+      <a onclick="showPage('layanan');toggleMobileNav()">🤝 Layanan BK</a>
+      <a onclick="showPage('resources');toggleMobileNav()">📚 Resources</a>
+      <a onclick="showPage('tentang');toggleMobileNav()">👥 Tentang Kami</a>
+      <a onclick="showPage('login');toggleMobileNav()">🔑 Masuk / Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGE: HOME / BERANDA
+============================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: Copy -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fa-solid fa-face-smile" style="color:var(--rose-deep)"></i>
+            Tempat Curhat Anak SD
+          </div>
+          <h1 class="hero-title">
+            Menemani Setiap <em>Langkahmu</em>
+          </h1>
+          <p class="hero-desc">
+            CarePoint SD adalah ruang ceria untuk anak SD cerita, bermain, dan belajar bersama guru dan orang tua.
+          </p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" onclick="showPage('layanan')">
+              <i class="fa-solid fa-hands-holding-heart"></i> Ajak Konselor Ngobrol
+            </a>
+            <a class="btn btn-outline" onclick="showPage('login')">
+              <i class="fa-solid fa-star"></i> Cek Jadwal Seru
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num">12</div>
+              <div class="hero-stat-label">Cerita Ceria</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">3</div>
+              <div class="hero-stat-label">Acara Seru</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">100%</div>
+              <div class="hero-stat-label">Semua Senyum</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual -->
+        <div class="hero-visual">
+          <div class="hero-illustration">
+            <!-- Colorful shapes background -->
+            <div class="illust-shape shape-circle-lg" style="top:10%; right:15%; background:rgba(247,202,201,.6)"></div>
+            <div class="illust-shape shape-circle-md" style="top:40%; left:-5%; background:rgba(146,168,209,.5)"></div>
+            <div class="illust-shape shape-rect" style="bottom:20%; right:10%; background:rgba(247,202,201,.4)"></div>
+            
+            <!-- Main visual content -->
+            <div class="illust-content">
+              <div class="illust-icon-group">
+                <div class="image-layer layer-6"><img src="homepage/6.png" alt="Background sekolah"></div>
+                <div class="image-layer layer-5"><img src="homepage/5.png" alt="Pohon sekolah"></div>
+                <div class="image-layer layer-4"><img src="homepage/4.png" alt="Semak-semak"></div>
+                <div class="image-layer layer-3"><img src="homepage/3-shadow%20orang.png" alt="Bayangan orang"></div>
+                <div class="image-layer layer-2"><img src="homepage/2.png" alt="Anak SD dan guru salam"></div>
+              </div>
+              <div class="illust-text">
+                <div class="illust-main">Siap Mendengar</div>
+                <div class="illust-sub">Berbagi Cerita Aman</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan Unggulan -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="tag">Layanan Unggulan</div>
+      <h2 class="section-title">Kami Hadir untukmu</h2>
+      <p class="section-subtitle">Berbagai layanan bimbingan dan konseling khusus untuk anak dirancang untuk mendukung perkembangan sosial, emosional, dan belajar anak.</p>
+
+      <div class="services-grid">
+        <div class="service-card" onclick="showPage('layanan')">
+          <div class="service-icon" style="background:rgba(247,202,201,.3); color:var(--rose-deep)">
+            <i class="fa-solid fa-user-heart"></i>
+          </div>
+          <div class="service-title">Ngobrol Seru</div>
+          <div class="service-desc">Sesi ngobrol berdua bersama konselor ramah untuk membantu peserta didik merasa tenang dan percaya diri.</div>
+          <a class="service-link">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card" onclick="showPage('layanan')">
+          <div class="service-icon" style="background:rgba(146,168,209,.2); color:var(--ser-deep)">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <div class="service-title">Kelompok Ceria</div>
+          <div class="service-desc">Sesi bersama teman-teman kecil untuk belajar berbagi, bermain, dan saling mendukung.</div>
+          <a class="service-link">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card" onclick="showPage('layanan')">
+          <div class="service-icon" style="background:rgba(247,202,201,.3); color:var(--rose-deep)">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div class="service-title">Bimbingan Kelas</div>
+          <div class="service-desc">Kegiatan kelas seru untuk belajar kebiasaan baik, kerjasama, dan keberanian di sekolah.</div>
+          <a class="service-link">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card" onclick="showPage('layanan')">
+          <div class="service-icon" style="background:rgba(146,168,209,.2); color:var(--ser-deep)">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <div class="service-title">Bimbingan Daring</div>
+          <div class="service-desc">Dukungan online yang mudah diakses agar peserta tetap bisa bertanya kapan pun perlu.</div>
+          <a class="service-link">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card" onclick="showPage('layanan')">
+          <div class="service-icon" style="background:rgba(247,202,201,.3); color:var(--rose-deep)">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="service-title">Teman Chat</div>
+          <div class="service-desc">Teman chat yang ramah siap bantu menjawab pertanyaan kecil tentang sekolah dan perasaanmu.</div>
+          <a class="service-link">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card" onclick="showPage('layanan')">
+          <div class="service-icon" style="background:rgba(146,168,209,.2); color:var(--ser-deep)">
+            <i class="fa-solid fa-clipboard-list"></i>
+          </div>
+          <div class="service-title">Tes Minat Bakat</div>
+          <div class="service-desc">Permainan singkat untuk membantu anak menemukan bakat dan hobi yang disukai.</div>
+          <a class="service-link">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Terkini -->
+  <section class="section-pad programs-bg">
+    <div class="container">
+      <div class="tag">Program Ceria</div>
+      <h2 class="section-title">Program &amp; Kegiatan BK SD</h2>
+      <p class="section-subtitle">Ikuti berbagai kegiatan seru yang dirancang khusus untuk siswa SD dan keluarga.</p>
+
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="program-img" style="background:linear-gradient(135deg,rgba(247,202,201,.4),rgba(146,168,209,.3))">🎯</div>
+          <div class="program-body">
+            <div class="program-meta">
+              <span class="program-date">20 Mei 2025</span>
+              <span class="program-dot">·</span>
+              <span class="program-cat">Cita-cita</span>
+            </div>
+            <div class="program-title">Hari Ceria: Mengenal Profesi Lewat Main</div>
+            <div class="program-desc">Kegiatan mengenal pekerjaan lewat permainan peran agar siswa SD tahu cita-cita dengan cara yang menyenangkan.</div>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <div class="program-img" style="background:linear-gradient(135deg,rgba(146,168,209,.3),rgba(247,202,201,.3))">🧘</div>
+          <div class="program-body">
+            <div class="program-meta">
+              <span class="program-date">5 Juni 2025</span>
+              <span class="program-dot">·</span>
+              <span class="program-cat">Bahagia</span>
+            </div>
+            <div class="program-title">Pekan Ceria: Menjaga Hati Anak</div>
+            <div class="program-desc">Kegiatan ringan dan permainan kelompok untuk menjaga suasana hati anak tetap ceria dan penuh percaya diri.</div>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <div class="program-img" style="background:linear-gradient(135deg,rgba(247,202,201,.5),rgba(146,168,209,.2))">📚</div>
+          <div class="program-body">
+            <div class="program-meta">
+              <span class="program-date">15 Juni 2025</span>
+              <span class="program-dot">·</span>
+              <span class="program-cat">Belajar</span>
+            </div>
+            <div class="program-title">Workshop Pintar: Cara Belajar Asik untuk Anak</div>
+            <div class="program-desc">Kegiatan belajar seru dengan permainan dan tips mudah untuk membantu peserta didik belajar lebih percaya diri.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pengumuman & Berita -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="tag">Info Terbaru</div>
+      <h2 class="section-title">Pengumuman &amp; Berita BK</h2>
+      <p class="section-subtitle">Tetap update dengan informasi terkini dari tim Bimbingan Konseling kami.</p>
+
+      <div class="news-grid">
+        <!-- Main news -->
+        <div class="news-main">
+          <div class="news-main-img">📢</div>
+          <div class="news-main-body">
+            <div class="program-meta" style="margin-bottom:12px">
+              <span class="program-date">2 Mei 2025</span>
+              <span class="program-dot">·</span>
+              <span class="program-cat">Pengumuman</span>
+            </div>
+            <h3 style="font-family: 'Poppins', sans-serif;font-size:1.25rem;margin-bottom:12px">
+              Pembukaan Layanan Cerita Online untuk Siswa SD
+            </h3>
+            <p style="font-size:.88rem;color:var(--gray-600);line-height:1.8">
+              Tim BK CarePoint SD mengumumkan layanan cerita online untuk siswa SD mulai 5 Mei 2025. Anak dapat booking sesi lewat dashboard, tersedia Senin–Jumat pukul 08.00–16.00 WIB.
+            </p>
+            <a class="btn btn-outline mt-4" style="padding:10px 20px;font-size:.82rem">Baca Selengkapnya</a>
+          </div>
+        </div>
+
+        <!-- News list -->
+        <div class="news-list">
+          <div class="news-item">
+            <div class="news-item-icon icon-rose" style="border-radius:10px"><i class="fa-solid fa-calendar"></i></div>
+            <div>
+              <div class="news-item-title">Jadwal Konseling Kelompok Mei 2025</div>
+              <div class="news-item-date">28 April 2025</div>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-icon icon-blue" style="border-radius:10px"><i class="fa-solid fa-file-alt"></i></div>
+            <div>
+              <div class="news-item-title">Hasil Asesmen Minat–Bakat Kelas 4 SD Tersedia</div>
+              <div class="news-item-date">25 April 2025</div>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-icon icon-rose" style="border-radius:10px"><i class="fa-solid fa-bullhorn"></i></div>
+            <div>
+              <div class="news-item-title">Permainan Tim Ceria untuk Siswa Kelas 5</div>
+              <div class="news-item-date">20 April 2025</div>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-icon icon-blue" style="border-radius:10px"><i class="fa-solid fa-video"></i></div>
+            <div>
+              <div class="news-item-title">Acarakita: Belajar Tanpa Pusing</div>
+              <div class="news-item-date">15 April 2025</div>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-icon icon-rose" style="border-radius:10px"><i class="fa-solid fa-trophy"></i></div>
+            <div>
+              <div class="news-item-title">Siswa SD Menang Lomba Mewarnai 2025</div>
+              <div class="news-item-date">10 April 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rating & Komentar -->
+  <section class="section-pad interactive-section" id="interaktif">
+    <div class="container">
+      <div class="tag center-text">Suara Pengunjung</div>
+      <h2 class="section-title center-text" style="max-width:500px;margin:0 auto 8px">Apa Pendapat Anda?</h2>
+      <p class="section-subtitle center-text" style="margin:0 auto 48px">Berikan penilaian dan komentar Anda untuk membantu kami terus berkembang.</p>
+
+      <div class="interactive-grid">
+
+        <!-- Rating -->
+        <div class="rating-widget">
+          <h3>Nilai Website Ini</h3>
+          <p>Seberapa puas Anda dengan tampilan dan layanan CarePoint?</p>
+
+          <div class="rating-stats">
+            <div class="rating-avg" id="rating-avg">5,0</div>
+            <div class="rating-stars" id="rating-stars-display">★★★★★</div>
+            <div class="rating-count" id="rating-count">(0 penilaian)</div>
+          </div>
+
+          <div class="stars" id="stars">
+            <span class="star" data-val="1" onclick="setRating(1, event)">★</span>
+            <span class="star" data-val="1.5" onclick="setRating(1.5, event)">★</span>
+            <span class="star" data-val="2" onclick="setRating(2, event)">★</span>
+            <span class="star" data-val="2.5" onclick="setRating(2.5, event)">★</span>
+            <span class="star" data-val="3" onclick="setRating(3, event)">★</span>
+            <span class="star" data-val="3.5" onclick="setRating(3.5, event)">★</span>
+            <span class="star" data-val="4" onclick="setRating(4, event)">★</span>
+            <span class="star" data-val="4.5" onclick="setRating(4.5, event)">★</span>
+            <span class="star" data-val="5" onclick="setRating(5, event)">★</span>
+          </div>
+          <div class="rating-result" id="rating-result" style="min-height:24px">Belum dinilai</div>
+        </div>
+
+        <!-- Comment -->
+        <div class="comment-widget">
+          <h3>Tinggalkan Komentar</h3>
+          <p>Saran atau pesan Anda sangat berarti bagi kami.</p>
+          <div class="comment-form">
+            <input class="form-input" id="comment-name" placeholder="Nama Anda" style="margin-bottom:10px" />
+            <textarea id="comment-text" rows="4" placeholder="Tuliskan komentar atau saran Anda di sini..."></textarea>
+            <div style="margin-bottom:10px">
+              <label style="font-size:.85rem;font-weight:600;color:var(--gray-700);display:block;margin-bottom:8px">Berikan Rating:</label>
+              <div class="comment-rating-input" id="comment-rating-input">
+                <span class="star-input" data-val="1" onclick="setCommentRating(1)">★</span>
+                <span class="star-input" data-val="1.5" onclick="setCommentRating(1.5)">★</span>
+                <span class="star-input" data-val="2" onclick="setCommentRating(2)">★</span>
+                <span class="star-input" data-val="2.5" onclick="setCommentRating(2.5)">★</span>
+                <span class="star-input" data-val="3" onclick="setCommentRating(3)">★</span>
+                <span class="star-input" data-val="3.5" onclick="setCommentRating(3.5)">★</span>
+                <span class="star-input" data-val="4" onclick="setCommentRating(4)">★</span>
+                <span class="star-input" data-val="4.5" onclick="setCommentRating(4.5)">★</span>
+                <span class="star-input" data-val="5" onclick="setCommentRating(5)">★</span>
+              </div>
+              <span id="comment-rating-label" style="font-size:.78rem;color:var(--gray-600);display:block;margin-top:6px">Belum ada rating</span>
+            </div>
+            <button class="btn btn-rose" onclick="submitComment()" style="width:100%;justify-content:center">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Komentar
+            </button>
+          </div>
+          <div class="comment-list" id="comment-list">
+            <!-- Comments will be loaded here -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-home -->
+
+
+<!-- ============================================================
+     PAGE: LOGIN
+============================================================ -->
+<div id="page-login" class="page">
+  <div class="login-page">
+    <div class="login-container">
+      <div class="login-header">
+        <div class="nav-logo-icon" style="width:52px;height:52px;border-radius:16px;margin:0 auto 16px;font-size:1.4rem">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h2>Selamat Datang di CarePoint SD</h2>
+        <p>Pilih peranmu untuk masuk ke area siswa SD, orang tua, dan guru.</p>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card" onclick="selectRole('siswa',this)">
+          <div class="role-emoji">🎒</div>
+          <div class="role-name">Siswa SD</div>
+          <div class="role-desc">Akses sesi & sumber belajar kelas 1–6</div>
+        </div>
+        <div class="role-card" onclick="selectRole('ortu',this)">
+          <div class="role-emoji">👨‍👩‍👧</div>
+          <div class="role-name">Orang Tua</div>
+          <div class="role-desc">Pantau tumbuh kembang anak SD</div>
+        </div>
+        <div class="role-card" onclick="selectRole('gurubk',this)">
+          <div class="role-emoji">🧑‍🏫</div>
+          <div class="role-name">Guru BK</div>
+          <div class="role-desc">Kelola konseling siswa SD</div>
+        </div>
+        <div class="role-card" onclick="selectRole('guru',this)">
+          <div class="role-emoji">📖</div>
+          <div class="role-name">Guru Kelas</div>
+          <div class="role-desc">Dampingi anak SD belajar di kelas</div>
+        </div>
+        <div class="role-card" onclick="selectRole('kepsek',this)">
+          <div class="role-emoji">🏫</div>
+          <div class="role-name">Kepala Sekolah</div>
+          <div class="role-desc">Evaluasi & rekap data</div>
+        </div>
+      </div>
+
+      <!-- Login Form (shown after role selected) -->
+      <div class="login-form-box" id="login-form-box">
+        <h4 id="login-form-title" style="font-weight:600;margin-bottom:20px;font-size:1rem"></h4>
+        <div class="form-group">
+          <label>Username / NIS / NIP</label>
+          <input class="form-input" type="text" placeholder="Masukkan username Anda" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input class="form-input" type="password" placeholder="••••••••" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <label style="display:flex;gap:6px;align-items:center;font-size:.82rem;cursor:pointer">
+            <input type="checkbox" /> Ingat saya
+          </label>
+          <a style="font-size:.82rem;color:var(--ser-deep);font-weight:500;cursor:pointer">Lupa password?</a>
+        </div>
+        <button class="login-btn-full" id="login-btn" onclick="doLogin()">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div><!-- end page-login -->
+
+
+<!-- ============================================================
+     PAGE: LAYANAN BK
+============================================================ -->
+<div id="page-layanan" class="page">
+  <div class="layanan-hero">
+    <div class="container">
+      <div class="tag">Layanan BK</div>
+      <h2 class="section-title">Layanan Bimbingan &amp; Konseling</h2>
+      <p class="section-subtitle" style="margin:0 auto">Kami menyediakan berbagai layanan komprehensif untuk mendukung perkembangan siswa secara holistik.</p>
+    </div>
+  </div>
+
+  <!-- Jenis Layanan Accordion -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="tag">Jenis Layanan</div>
+      <h2 class="section-title">Detail Setiap Layanan</h2>
+      <p class="section-subtitle">Klik setiap layanan untuk melihat penjelasan lebih lengkap.</p>
+
+      <div id="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span><i class="fa-solid fa-user-heart" style="color:var(--rose-deep);margin-right:10px"></i> Konseling Individual</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-body">
+            Konseling individual adalah layanan tatap muka antara satu siswa dengan satu konselor. Layanan ini bersifat rahasia dan dirancang untuk membantu siswa mengatasi permasalahan pribadi, akademik, sosial, maupun cita-cita secara mendalam. Sesi berlangsung 45–60 menit dan dapat dilakukan secara langsung maupun daring melalui platform CarePoint.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span><i class="fa-solid fa-people-group" style="color:var(--ser-deep);margin-right:10px"></i> Konseling Kelompok</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-body">
+            Konseling kelompok melibatkan 4–8 siswa dalam satu sesi yang dipimpin oleh konselor. Layanan ini bertujuan membantu anggota kelompok saling mendukung, berbagi pengalaman, dan mengembangkan keterampilan interpersonal. Topik yang dibahas antara lain manajemen emosi, hubungan sosial, dan motivasi belajar.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span><i class="fa-solid fa-chalkboard-user" style="color:var(--rose-deep);margin-right:10px"></i> Bimbingan Klasikal</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-body">
+            Bimbingan klasikal adalah layanan yang diberikan kepada seluruh siswa di dalam kelas (30–40 orang). Materi meliputi bimbingan belajar, pengembangan diri, cita-cita, dan sosial-budaya. Layanan ini dilakukan secara terjadwal setiap minggu oleh guru BK sesuai kurikulum BK yang telah ditetapkan.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span><i class="fa-solid fa-users" style="color:var(--ser-deep);margin-right:10px"></i> Bimbingan Kelompok</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-body">
+            Bimbingan kelompok merupakan layanan preventif dan pengembangan yang diberikan kepada kelompok kecil (6–12 siswa). Fokusnya adalah pengembangan keterampilan hidup (life skills), pemahaman diri, dan perencanaan masa depan. Berbeda dengan konseling kelompok, bimbingan kelompok lebih bersifat informatif dan edukatif.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bidang BK -->
+      <div style="margin-top:48px">
+        <div class="tag">Bidang BK</div>
+        <h3 class="section-title" style="font-size:1.6rem">Empat Bidang Layanan BK</h3>
+        <div class="bidang-grid">
+          <div class="bidang-card">
+            <h4>📖 Bimbingan Belajar (Akademik)</h4>
+            <p>Membantu siswa mengembangkan kebiasaan belajar yang efektif, mengatasi kesulitan belajar, dan meningkatkan prestasi akademik melalui strategi yang tepat.</p>
+          </div>
+          <div class="bidang-card" style="border-left-color:var(--rose-dark)">
+            <h4>💼 Bimbingan Cita-cita</h4>
+            <p>Memfasilitasi anak mengenal minat, bakat, dan hobi lewat permainan agar percaya diri menentukan cita-cita kecilnya.</p>
+          </div>
+          <div class="bidang-card">
+            <h4>🧘 Bimbingan Pribadi–Sosial</h4>
+            <p>Membantu siswa mengembangkan pemahaman diri, kecerdasan emosional, kemampuan interpersonal, dan penyelesaian masalah pribadi secara sehat.</p>
+          </div>
+          <div class="bidang-card" style="border-left-color:var(--rose-dark)">
+            <h4>🌍 Bimbingan Sosial–Budaya</h4>
+            <p>Mendorong siswa memahami dan menghargai keberagaman budaya, membangun hubungan sosial yang positif, dan berpartisipasi aktif dalam komunitas.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end page-layanan -->
+
+
+<!-- ============================================================
+     PAGE: RESOURCES
+============================================================ -->
+<div id="page-resources" class="page">
+  <div class="layanan-hero">
+    <div class="container">
+      <div class="tag">Resources</div>
+      <h2 class="section-title">Pusat Sumber Belajar BK</h2>
+      <p class="section-subtitle" style="margin:0 auto">Akses materi seru, cerita, dan video belajar dari tim BK CarePoint SD.</p>
+    </div>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="resources-tabs">
+        <button class="res-tab active" onclick="filterRes('all',this)">Semua</button>
+        <button class="res-tab" onclick="filterRes('materi',this)">📄 Materi Edukasi</button>
+        <button class="res-tab" onclick="filterRes('cita-cita',this)">💼 Panduan Cita-cita</button>
+        <button class="res-tab" onclick="filterRes('mental',this)">🧠 Kesehatan Emosi</button>
+        <button class="res-tab" onclick="filterRes('video',this)">🎬 Video & Infografis</button>
+        <button class="res-tab" onclick="filterRes('dokumen',this)">📁 Dokumentasi</button>
+      </div>
+
+      <div class="resource-grid" id="resource-grid">
+        <!-- Resources generated by JS -->
+      </div>
+    </div>
+  </section>
+</div><!-- end page-resources -->
+
+
+<!-- ============================================================
+     PAGE: TENTANG KAMI
+============================================================ -->
+<div id="page-tentang" class="page">
+  <div class="layanan-hero">
+    <div class="container">
+      <div class="tag">Tentang Kami</div>
+      <h2 class="section-title">Mengenal Tim CarePoint</h2>
+      <p class="section-subtitle" style="margin:0 auto">Kami adalah tim konselor profesional berdedikasi yang hadir untuk mendampingi perjalanan Anda.</p>
+    </div>
+  </div>
+
+  <!-- Tim BK -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="tag">Tim Kami</div>
+      <h2 class="section-title">Profil Tim BK</h2>
+      <p class="section-subtitle">Didukung oleh pendidik dan konselor berpengalaman yang berkomitmen penuh.</p>
+
+      <div class="team-grid">
+        <!-- Kepala Sekolah -->
+        <div class="team-card" style="grid-column:span 1;border: 2px solid var(--rose)">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:var(--white)">👩‍💼</div>
+          <div class="team-name">Dr. Nada Aristawidya Putri, M.Pd.</div>
+          <div class="team-role">Kepala Sekolah</div>
+          <div style="margin-top:10px;font-size:.75rem;color:var(--ser-deep);font-weight:600;background:rgba(146,168,209,.1);padding:3px 10px;border-radius:50px;display:inline-block">Pemimpin Institusi</div>
+        </div>
+
+        <!-- Guru BK -->
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--serenity),var(--ser-dark));color:var(--white)">👩‍🏫</div>
+          <div class="team-name">Siti Auliya Ramadhani, M.Pd.</div>
+          <div class="team-role">Guru BK</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--rose),var(--serenity));color:var(--white)">👩‍🏫</div>
+          <div class="team-name">Regina Putri Herlina, M.Pd.</div>
+          <div class="team-role">Guru BK</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--serenity),var(--rose));color:var(--white)">👩‍🏫</div>
+          <div class="team-name">Nisrina Nur Aulia P.F., M.Pd.</div>
+          <div class="team-role">Guru BK</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--rose-dark),var(--ser-dark));color:var(--white)">👩‍🏫</div>
+          <div class="team-name">Mutia Latifah, M.Pd.</div>
+          <div class="team-role">Guru BK</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--ser-deep),var(--rose-deep));color:var(--white)">👩‍🏫</div>
+          <div class="team-name">Widya Salma Kusmana, M.Pd.</div>
+          <div class="team-role">Guru BK</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section class="section-pad programs-bg">
+    <div class="container">
+      <div class="tag">Visi &amp; Misi</div>
+      <h2 class="section-title">Arah &amp; Tujuan Layanan BK</h2>
+      <div class="visi-misi-grid mt-8">
+        <div class="vm-card">
+          <h3><span style="font-size:1.5rem">🌟</span> Visi</h3>
+          <p style="font-size:.9rem;color:var(--gray-600);line-height:1.8;font-style:italic;border-left:3px solid var(--serenity);padding-left:16px;margin-bottom:16px">
+            "Mewujudkan layanan Bimbingan dan Konseling yang profesional, inklusif, dan berbasis teknologi untuk mendukung perkembangan optimal setiap peserta didik menuju generasi yang berkarakter, cerdas, dan berdaya saing global."
+          </p>
+        </div>
+        <div class="vm-card">
+          <h3><span style="font-size:1.5rem">🎯</span> Misi</h3>
+          <ul>
+            <li>Memberikan layanan konseling individual dan kelompok yang berkualitas, empatis, dan berstandar etika profesi</li>
+            <li>Mengembangkan program bimbingan yang holistik mencakup aspek akademik, pribadi-sosial, dan cita-cita</li>
+            <li>Memanfaatkan teknologi digital untuk memperluas akses dan efektivitas layanan BK</li>
+            <li>Membangun kolaborasi yang erat antara siswa, orang tua, guru, dan manajemen sekolah</li>
+            <li>Mendorong budaya sehat secara psikologis di lingkungan sekolah</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kebijakan Privasi -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="tag">Privasi &amp; Keamanan</div>
+      <h2 class="section-title">Kebijakan Privasi &amp; Keamanan Data</h2>
+      <div class="kebijakan-box mt-8">
+        <h4>🔒 Kerahasiaan Data Konseling</h4>
+        Seluruh informasi yang disampaikan dalam sesi konseling dijaga kerahasiaannya secara ketat sesuai kode etik profesi konselor dan peraturan perundang-undangan yang berlaku. Data hanya dapat diakses oleh konselor yang bertanggung jawab dan tidak akan dibagikan kepada pihak ketiga tanpa persetujuan tertulis dari yang bersangkutan, kecuali dalam kondisi darurat yang mengancam keselamatan jiwa.
+
+        <h4>📊 Pengumpulan Data</h4>
+        CarePoint hanya mengumpulkan data yang diperlukan untuk kepentingan layanan BK, meliputi identitas siswa, catatan sesi konseling, dan hasil asesmen. Data disimpan dalam sistem terenkripsi dan hanya dapat diakses oleh personel yang berwenang.
+
+        <h4>🛡️ Keamanan Sistem</h4>
+        Platform CarePoint menggunakan enkripsi SSL/TLS untuk semua transmisi data. Sistem kami diperbarui secara berkala untuk memastikan keamanan dari ancaman siber. Setiap akses ke sistem dicatat dan dipantau.
+
+        <h4>📋 Hak Pengguna</h4>
+        Setiap pengguna berhak mengakses, memperbarui, dan meminta penghapusan data pribadinya sesuai ketentuan yang berlaku. Untuk permintaan terkait data, silakan hubungi tim BK melalui kontak resmi kami.
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak & Lokasi -->
+  <section class="section-pad programs-bg">
+    <div class="container">
+      <div class="tag">Kontak &amp; Lokasi</div>
+      <h2 class="section-title">Hubungi Kami</h2>
+
+      <div class="contact-grid mt-8">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="contact-item-label">Alamat</div>
+              <div class="contact-item-val">Jl. Dr. Setiabudi No.229, Isola, Kec. Sukasari, Kota Bandung, Jawa Barat 40154</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">bk@carepoint.sch.id</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="contact-item-label">Telepon / WhatsApp</div>
+              <div class="contact-item-val">+62 22 1234 5678</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="contact-item-label">Jam Layanan</div>
+              <div class="contact-item-val">Senin–Jumat, 08.00–16.00 WIB</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa-brands fa-instagram"></i></div>
+            <div>
+              <div class="contact-item-label">Instagram</div>
+              <div class="contact-item-val">@carepoint.bk</div>
+            </div>
+          </div>
+
+          <!-- Saran Box -->
+          <div style="background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);margin-top:8px">
+            <h4 style="font-weight:600;margin-bottom:12px;font-size:.95rem">📬 Kotak Saran</h4>
+            <textarea class="form-input" rows="3" placeholder="Sampaikan saran Anda..." style="resize:none;margin-bottom:10px"></textarea>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Saran
+            </button>
+          </div>
+        </div>
+
+        <!-- Google Maps -->
+        <div>
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0279699097547!2d107.5847!3d-6.8614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e60bde2a0e6b%3A0x1234567890abcdef!2sJl.%20Dr.%20Setiabudi%20No.229%2C%20Isola%2C%20Sukasari%2C%20Bandung!5e0!3m2!1sid!2sid!4v1714000000000"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div style="margin-top:16px;background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)">
+            <h4 style="font-weight:600;margin-bottom:10px;font-size:.9rem">🚌 Petunjuk Arah</h4>
+            <p style="font-size:.83rem;color:var(--gray-600);line-height:1.7">
+              Lokasi kami berada di Jalan Dr. Setiabudi, Kelurahan Isola, Kecamatan Sukasari, Kota Bandung. Dapat diakses menggunakan angkutan umum Damri, kendaraan pribadi, maupun ride-hailing. Tersedia area parkir yang memadai.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page-tentang -->
+
+
+<!-- ============================================================
+     PAGE: DASHBOARD SISWA
+============================================================ -->
+<div id="page-dash-siswa" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item active" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Halo, Anisa! 👋</h3>
+            <p>Kamu memiliki 1 sesi konseling terjadwal hari ini. Semangat!</p>
+          </div>
+          <div class="dash-welcome-icon">🎒</div>
+        </div>
+
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="dash-stat-num">3</div>
+            <div class="dash-stat-label">Sesi Konseling</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-file-lines"></i></div>
+            <div class="dash-stat-num">2</div>
+            <div class="dash-stat-label">Asesmen Selesai</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-star"></i></div>
+            <div class="dash-stat-num">85</div>
+            <div class="dash-stat-label">Skor Wellness</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-bell"></i></div>
+            <div class="dash-stat-num">3</div>
+            <div class="dash-stat-label">Notifikasi Baru</div>
+          </div>
+        </div>
+
+        <div class="dash-cards-grid">
+          <!-- Jadwal -->
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-calendar"></i> Jadwal Hari Ini</h4>
+            <div class="schedule-item">
+              <div class="sched-time">09.00</div>
+              <div class="sched-bar"></div>
+              <div><div class="sched-title">Konseling Individual</div><div class="sched-sub">Bersama Bu Siti Auliya</div></div>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">13.00</div>
+              <div class="sched-bar" style="background:var(--rose-dark)"></div>
+              <div><div class="sched-title">Bimbingan Kelas</div><div class="sched-sub">Kelas 4 SD – Aktivitas Belajar Ceria</div></div>
+            </div>
+          </div>
+
+          <!-- Notifikasi -->
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-bell"></i> Notifikasi</h4>
+            <div class="notif-item">
+              <div class="notif-dot"></div>
+              <div><b>Sesi dikonfirmasi</b> – Konseling Individual Senin 09.00 WIB sudah dikonfirmasi oleh Bu Siti.</div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot"></div>
+              <div><b>Asesmen baru tersedia</b> – Asesmen Minat Bakat dapat dikerjakan mulai sekarang.</div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot read"></div>
+              <div><b>Materi baru</b> – Artikel "Mengelola Stres Ujian" sudah tersedia di Resources.</div>
+            </div>
+          </div>
+
+          <!-- Mini Chat -->
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</h4>
+            <div class="chat-bubble">Halo Anisa, sesi konseling kita besok tetap pukul 09.00 ya 😊</div>
+            <div style="font-size:.7rem;color:var(--gray-400);margin-bottom:8px">Bu Siti · 10:30</div>
+            <div class="chat-bubble self">Siap Bu, terima kasih! 🙏</div>
+            <div style="font-size:.7rem;color:var(--gray-400);text-align:right;margin-bottom:12px">Kamu · 10:35</div>
+            <div style="display:flex;gap:8px">
+              <input class="form-input" placeholder="Tulis pesan..." style="font-size:.82rem;padding:8px 12px" />
+              <button class="btn btn-primary" style="padding:8px 14px;font-size:.85rem"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </div>
+
+          <!-- Booking -->
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</h4>
+            <div class="form-group">
+              <label style="font-size:.82rem">Pilih Guru BK</label>
+              <select class="form-input" style="font-size:.85rem">
+                <option>Siti Auliya Ramadhani, M.Pd.</option>
+                <option>Regina Putri Herlina, M.Pd.</option>
+                <option>Nisrina Nur Aulia P.F., M.Pd.</option>
+                <option>Mutia Latifah, M.Pd.</option>
+                <option>Widya Salma Kusmana, M.Pd.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label style="font-size:.82rem">Tanggal & Waktu</label>
+              <input class="form-input" type="datetime-local" style="font-size:.85rem" />
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;font-size:.88rem">
+              <i class="fa-solid fa-calendar-plus"></i> Booking Sekarang
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: DASHBOARD ORANG TUA
+============================================================ -->
+<div id="page-dash-ortu" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">👨‍👩‍👧</div>
+          <div class="sidebar-name">Bpk. Santoso</div>
+          <div class="sidebar-role">Orang Tua · Anisa Rahayu</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item active" onclick="showPage('dash-ortu')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('perkembangan-anak')"><i class="fa-solid fa-chart-line"></i> Perkembangan Anak</div>
+          <div class="sidebar-item" onclick="showPage('program-bk')"><i class="fa-solid fa-calendar-days"></i> Program BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk-ortu')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-ortu')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">2</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Halo, Bpk. Santoso! 👋</h3>
+            <p>Pantau perkembangan Anisa dengan mudah melalui dashboard ini.</p>
+          </div>
+          <div class="dash-welcome-icon">👨‍👩‍👧</div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="dash-stat-num">82%</div>
+            <div class="dash-stat-label">Perkembangan Akademik</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-heart"></i></div>
+            <div class="dash-stat-num">Baik</div>
+            <div class="dash-stat-label">Status Kesejahteraan</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-user-check"></i></div>
+            <div class="dash-stat-num">3</div>
+            <div class="dash-stat-label">Sesi Konseling Diikuti</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-bell"></i></div>
+            <div class="dash-stat-num">2</div>
+            <div class="dash-stat-label">Notifikasi</div>
+          </div>
+        </div>
+        <div class="dash-cards-grid">
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-chart-bar"></i> Perkembangan Anisa</h4>
+            <div style="margin-bottom:12px">
+              <div class="progress-label"><span>Akademik</span><span>82%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:82%"></div></div>
+            </div>
+            <div style="margin-bottom:12px">
+              <div class="progress-label"><span>Kesejahteraan Emosi</span><span>75%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+            </div>
+            <div>
+              <div class="progress-label"><span>Perencanaan Cita-cita</span><span>60%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-bell"></i> Notifikasi</h4>
+            <div class="notif-item">
+              <div class="notif-dot"></div>
+              <div><b>Laporan Bulanan</b> – Laporan perkembangan Anisa bulan April sudah tersedia.</div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot"></div>
+              <div><b>Undangan</b> – Anda diundang dalam sesi orang tua bersama guru BK, Jumat 9 Mei.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: DASHBOARD GURU BK
+============================================================ -->
+<div id="page-dash-gurubk" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🧑‍🏫</div>
+          <div class="sidebar-name">Siti Auliya R., M.Pd.</div>
+          <div class="sidebar-role">Guru BK</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item active" onclick="showPage('dash-gurubk')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('data-kasus')"><i class="fa-solid fa-folder-open"></i> Data Kasus</div>
+          <div class="sidebar-item" onclick="showPage('instrumen-hasil')"><i class="fa-solid fa-file-waveform"></i> Instrumen & Hasil</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring-guru')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('analisis-data')"><i class="fa-solid fa-chart-pie"></i> Analisis Data Siswa</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru')"><i class="fa-solid fa-comment-dots"></i> Chat</div>
+          <div class="sidebar-item" onclick="showPage('jadwal-layanan')"><i class="fa-solid fa-calendar"></i> Jadwal Layanan</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-guru')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">5</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Halo, Bu Siti! 👋</h3>
+            <p>Anda memiliki 4 sesi konseling terjadwal hari ini. Semangat melayani!</p>
+          </div>
+          <div class="dash-welcome-icon">🧑‍🏫</div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+            <div class="dash-stat-num">48</div>
+            <div class="dash-stat-label">Total Siswa Bimbingan</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="dash-stat-num">12</div>
+            <div class="dash-stat-label">Kasus Aktif</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="dash-stat-num">4</div>
+            <div class="dash-stat-label">Sesi Hari Ini</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="dash-stat-num">2</div>
+            <div class="dash-stat-label">Kasus Prioritas</div>
+          </div>
+        </div>
+        <div class="dash-cards-grid">
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-calendar"></i> Jadwal Konseling Hari Ini</h4>
+            <div class="schedule-item">
+              <div class="sched-time">08.30</div><div class="sched-bar"></div>
+              <div><div class="sched-title">Konseling Individual – Budi S.</div><div class="sched-sub">Isu: Motivasi Belajar</div></div>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">10.00</div><div class="sched-bar" style="background:var(--rose-dark)"></div>
+              <div><div class="sched-title">Konseling Kelompok – Kelas X</div><div class="sched-sub">Topik: Manajemen Stres</div></div>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">13.00</div><div class="sched-bar"></div>
+              <div><div class="sched-title">Konseling Individual – Anisa R.</div><div class="sched-sub">Isu: Cerita Cita-cita</div></div>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">15.00</div><div class="sched-bar" style="background:var(--rose-dark)"></div>
+              <div><div class="sched-title">Bimbingan Klasikal – Kelas 4 SD</div><div class="sched-sub">Materi: Persiapan Belajar</div></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b"></i> Kasus Prioritas</h4>
+            <div class="notif-item">
+              <div class="notif-dot" style="background:#ef4444"></div>
+              <div><b>Rizky M. (XI IPS 3)</b> – Indikasi kecemasan tinggi berdasarkan hasil asesmen. Perlu penanganan segera.</div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot" style="background:#f59e0b"></div>
+              <div><b>Dina P. (X MIPA 2)</b> – Dilaporkan terlibat konflik teman sebaya. Jadwal mediasi belum dikonfirmasi.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: DASHBOARD GURU
+============================================================ -->
+<div id="page-dash-guru" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">📖</div>
+          <div class="sidebar-name">Bpk. Ahmad Yusuf</div>
+          <div class="sidebar-role">Guru Mata Pelajaran</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item active" onclick="showPage('dash-guru')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('data-siswa-kelas')"><i class="fa-solid fa-users"></i> Data Siswa di Kelas</div>
+          <div class="sidebar-item" onclick="showPage('materi-bk')"><i class="fa-solid fa-book"></i> Materi BK</div>
+          <div class="sidebar-item" onclick="showPage('laporan-konseling')"><i class="fa-solid fa-file-contract"></i> Laporan Konseling</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-mp')"><i class="fa-solid fa-comment-dots"></i> Chat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-guru-mp')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">1</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Halo, Bpk. Ahmad! 👋</h3>
+            <p>Pantau perkembangan siswa di kelas Anda melalui dashboard ini.</p>
+          </div>
+          <div class="dash-welcome-icon">📖</div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+            <div class="dash-stat-num">32</div>
+            <div class="dash-stat-label">Siswa di Kelas</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-file-lines"></i></div>
+            <div class="dash-stat-num">5</div>
+            <div class="dash-stat-label">Laporan Tersedia</div>
+          </div>
+        </div>
+        <div class="dash-cards-grid">
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-users"></i> Daftar Siswa – XI IPA 2</h4>
+            <div style="font-size:.83rem">
+              <div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px;align-items:center">
+                <span style="font-weight:600;color:var(--gray-400)">No</span>
+                <span style="font-weight:600;color:var(--gray-400)">Nama</span>
+                <span style="font-weight:600;color:var(--gray-400)">Status BK</span>
+                <span>1</span><span>Anisa Rahayu</span><span style="color:green">✅ Aktif</span>
+                <span>2</span><span>Budi Santoso</span><span style="color:orange">⚠️ Perlu Perhatian</span>
+                <span>3</span><span>Citra Dewi</span><span style="color:green">✅ Aktif</span>
+                <span>4</span><span>Dani Pratama</span><span style="color:green">✅ Aktif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: DASHBOARD KEPALA SEKOLAH
+============================================================ -->
+<div id="page-dash-kepsek" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🏫</div>
+          <div class="sidebar-name">Dr. Nada Aristawidya P.</div>
+          <div class="sidebar-role">Kepala Sekolah</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item active" onclick="showPage('dash-kepsek')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('rekap-data-siswa')"><i class="fa-solid fa-chart-pie"></i> Rekap Data Siswa</div>
+          <div class="sidebar-item" onclick="showPage('laporan-program-bk')"><i class="fa-solid fa-file-lines"></i> Laporan Program BK</div>
+          <div class="sidebar-item" onclick="showPage('evaluasi-kinerja')"><i class="fa-solid fa-star"></i> Evaluasi Kinerja Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('kasus-darurat')"><i class="fa-solid fa-triangle-exclamation"></i> Kasus Darurat</div>
+          <div class="sidebar-item" onclick="showPage('chat-kepsek')"><i class="fa-solid fa-comment-dots"></i> Chat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-kepsek')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">4</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Halo, Dr. Nada! 👋</h3>
+            <p>Berikut ringkasan data BK sekolah Anda bulan ini.</p>
+          </div>
+          <div class="dash-welcome-icon">🏫</div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+            <div class="dash-stat-num">512</div>
+            <div class="dash-stat-label">Total Siswa</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="dash-stat-num">5</div>
+            <div class="dash-stat-label">Guru BK Aktif</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-blue"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="dash-stat-num">87</div>
+            <div class="dash-stat-label">Kasus Ditangani</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon icon-rose"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="dash-stat-num">3</div>
+            <div class="dash-stat-label">Kasus Darurat</div>
+          </div>
+        </div>
+        <div class="dash-cards-grid">
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-star"></i> Evaluasi Kinerja Guru BK</h4>
+            <div style="font-size:.83rem;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Siti Auliya Ramadhani</span>
+                <span style="color:#f4a900">★★★★★ 4.9</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Regina Putri Herlina</span>
+                <span style="color:#f4a900">★★★★★ 4.8</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Nisrina Nur Aulia P.F.</span>
+                <span style="color:#f4a900">★★★★☆ 4.6</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Mutia Latifah</span>
+                <span style="color:#f4a900">★★★★★ 4.9</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Widya Salma Kusmana</span>
+                <span style="color:#f4a900">★★★★☆ 4.7</span>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444"></i> Kasus Darurat</h4>
+            <div class="notif-item">
+              <div class="notif-dot" style="background:#ef4444"></div>
+              <div><b>Rizky M. (XI IPS 3)</b> – Kecemasan tinggi, sudah dirujuk ke konselor senior.</div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot" style="background:#ef4444"></div>
+              <div><b>Dina P. (X MIPA 2)</b> – Konflik teman sebaya, mediasi dalam proses.</div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot" style="background:#f59e0b"></div>
+              <div><b>Farhan A. (Kelas 5 SD)</b> – Masalah kehadiran kronis, perlu pemanggilan orang tua.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: KONSELING DARING
+============================================================ -->
+<div id="page-konseling-daring" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item active" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Konseling Daring</h3>
+            <p>Lakukan sesi konseling secara daring dengan guru BK.</p>
+          </div>
+          <div class="dash-welcome-icon">📹</div>
+        </div>
+
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-video"></i> Sesi Konseling Aktif</h4>
+          <p>Belum ada sesi konseling daring yang aktif saat ini.</p>
+          <button class="btn btn-primary" onclick="showPage('booking-konseling')">
+            <i class="fa-solid fa-calendar-plus"></i> Booking Konseling
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: CHATBOT BK
+============================================================ -->
+<div id="page-chatbot-bk" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item active" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Chatbot BK</h3>
+            <p>Chat dengan AI untuk bantuan awal terkait kesehatan emosi.</p>
+          </div>
+          <div class="dash-welcome-icon">🤖</div>
+        </div>
+
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-robot"></i> Chat dengan Bot</h4>
+          <div id="chat-messages" style="height:300px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:8px;padding:12px;margin-bottom:12px">
+            <div class="chat-bubble">Halo! Saya adalah chatbot BK CarePoint. Apa yang bisa saya bantu hari ini?</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <input class="form-input" id="chat-input" placeholder="Ketik pesan Anda..." style="font-size:.82rem;padding:8px 12px" />
+            <button class="btn btn-primary" onclick="sendChat()" style="padding:8px 14px;font-size:.85rem"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: CHAT GURU BK
+============================================================ -->
+<div id="page-chat-guru-bk" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item active" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Chat Guru BK</h3>
+            <p>Komunikasi langsung dengan guru BK untuk bantuan dan dukungan.</p>
+          </div>
+          <div class="dash-welcome-icon">💬</div>
+        </div>
+
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-comment-dots"></i> Chat dengan Guru BK</h4>
+          <div id="guru-chat-messages" style="height:300px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:8px;padding:12px;margin-bottom:12px">
+            <div class="chat-bubble">Halo Anisa, ada yang bisa saya bantu hari ini?</div>
+            <div style="font-size:.7rem;color:var(--gray-400);margin-bottom:8px">Bu Siti · 10:30</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <input class="form-input" id="guru-chat-input" placeholder="Ketik pesan Anda..." style="font-size:.82rem;padding:8px 12px" />
+            <button class="btn btn-primary" onclick="sendGuruChat()" style="padding:8px 14px;font-size:.85rem"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: ASESMEN
+============================================================ -->
+<div id="page-asesmen" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item active" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Asesmen</h3>
+            <p>Kerjakan asesmen untuk evaluasi diri dan bimbingan cita-cita.</p>
+          </div>
+          <div class="dash-welcome-icon">📋</div>
+        </div>
+
+        <div class="dash-cards-grid">
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-brain"></i> Asesmen Minat Bakat</h4>
+            <p>Temukan minat dan bakatmu lewat permainan seru yang cocok untuk anak SD.</p>
+            <button class="btn btn-primary" style="width:100%;justify-content:center">Mulai Asesmen</button>
+          </div>
+          <div class="dash-card">
+            <h4><i class="fa-solid fa-heart"></i> Asesmen Kesehatan Emosi</h4>
+            <p>Periksa perasaanmu agar tetap ceria dan tenang setiap hari.</p>
+            <button class="btn btn-primary" style="width:100%;justify-content:center">Mulai Asesmen</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: BOOKING KONSELING
+============================================================ -->
+<div id="page-booking-konseling" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item active" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Booking Konseling</h3>
+            <p>Jadwalkan sesi konseling dengan guru BK pilihan Anda.</p>
+          </div>
+          <div class="dash-welcome-icon">📅</div>
+        </div>
+
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-calendar-plus"></i> Form Booking</h4>
+          <div class="form-group">
+            <label style="font-size:.82rem">Pilih Guru BK</label>
+            <select class="form-input" style="font-size:.85rem">
+              <option>Siti Auliya Ramadhani, M.Pd.</option>
+              <option>Regina Putri Herlina, M.Pd.</option>
+              <option>Nisrina Nur Aulia P.F., M.Pd.</option>
+              <option>Mutia Latifah, M.Pd.</option>
+              <option>Widya Salma Kusmana, M.Pd.</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:.82rem">Tanggal & Waktu</label>
+            <input class="form-input" type="datetime-local" style="font-size:.85rem" />
+          </div>
+          <div class="form-group">
+            <label style="font-size:.82rem">Jenis Konseling</label>
+            <select class="form-input" style="font-size:.85rem">
+              <option>Konseling Individual</option>
+              <option>Konseling Kelompok</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:.82rem">Pesan Tambahan</label>
+            <textarea class="form-input" rows="3" placeholder="Jelaskan masalah yang ingin dibahas..." style="font-size:.85rem"></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;font-size:.88rem">
+            <i class="fa-solid fa-calendar-plus"></i> Booking Sekarang
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: RIWAYAT
+============================================================ -->
+<div id="page-riwayat" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item active" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Riwayat</h3>
+            <p>Lihat riwayat sesi konseling dan asesmen Anda.</p>
+          </div>
+          <div class="dash-welcome-icon">📜</div>
+        </div>
+
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Sesi Konseling</h4>
+          <div class="schedule-item">
+            <div class="sched-time">15 Mei 2024</div>
+            <div class="sched-bar"></div>
+            <div><div class="sched-title">Konseling Individual</div><div class="sched-sub">Bersama Bu Siti Auliya – Selesai</div></div>
+          </div>
+          <div class="schedule-item">
+            <div class="sched-time">10 Apr 2024</div>
+            <div class="sched-bar"></div>
+            <div><div class="sched-title">Konseling Kelompok</div><div class="sched-sub">Topik: Manajemen Emosi – Selesai</div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: NOTIFIKASI
+============================================================ -->
+<div id="page-notifikasi" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🎒</div>
+          <div class="sidebar-name">Anisa Rahayu</div>
+          <div class="sidebar-role">Siswa · Kelas 4 SD</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-siswa')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('chatbot-bk')"><i class="fa-solid fa-robot"></i> Chatbot BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('asesmen')"><i class="fa-solid fa-clipboard-question"></i> Asesmen</div>
+          <div class="sidebar-item" onclick="showPage('booking-konseling')"><i class="fa-solid fa-calendar-plus"></i> Booking Konseling</div>
+          <div class="sidebar-menu-label">Lainnya</div>
+          <div class="sidebar-item" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+          <div class="sidebar-item active" onclick="showPage('notifikasi')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">3</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Notifikasi</h3>
+            <p>Pesan dan pembaruan terbaru untuk Anda.</p>
+          </div>
+          <div class="dash-welcome-icon">🔔</div>
+        </div>
+
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-bell"></i> Notifikasi</h4>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div><b>Sesi dikonfirmasi</b> – Konseling Individual Senin 09.00 WIB sudah dikonfirmasi oleh Bu Siti.</div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div><b>Asesmen baru tersedia</b> – Asesmen Minat Bakat dapat dikerjakan mulai sekarang.</div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot read"></div>
+            <div><b>Materi baru</b> – Artikel "Mengelola Stres Ujian" sudah tersedia di Resources.</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: PERKEMBANGAN ANAK (ORTU)
+============================================================ -->
+<div id="page-perkembangan-anak" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">👨‍👩‍👧</div>
+          <div class="sidebar-name">Bpk. Santoso</div>
+          <div class="sidebar-role">Orang Tua · Anisa Rahayu</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-ortu')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item active" onclick="showPage('perkembangan-anak')"><i class="fa-solid fa-chart-line"></i> Perkembangan Anak</div>
+          <div class="sidebar-item" onclick="showPage('program-bk')"><i class="fa-solid fa-calendar-days"></i> Program BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk-ortu')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-ortu')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">2</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Perkembangan Anak</h3>
+            <p>Pantau perkembangan akademik dan psikologis Anisa.</p>
+          </div>
+          <div class="dash-welcome-icon">📈</div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-chart-line"></i> Grafik Perkembangan</h4>
+          <p>Grafik perkembangan akademik dan kesehatan emosi Anisa akan ditampilkan di sini.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: PROGRAM BK (ORTU)
+============================================================ -->
+<div id="page-program-bk" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">👨‍👩‍👧</div>
+          <div class="sidebar-name">Bpk. Santoso</div>
+          <div class="sidebar-role">Orang Tua · Anisa Rahayu</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-ortu')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('perkembangan-anak')"><i class="fa-solid fa-chart-line"></i> Perkembangan Anak</div>
+          <div class="sidebar-item active" onclick="showPage('program-bk')"><i class="fa-solid fa-calendar-days"></i> Program BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk-ortu')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-ortu')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">2</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Program BK</h3>
+            <p>Lihat program bimbingan konseling yang diikuti Anisa.</p>
+          </div>
+          <div class="dash-welcome-icon">📅</div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-calendar-days"></i> Program Aktif</h4>
+          <p>Daftar program BK yang sedang diikuti Anisa akan ditampilkan di sini.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: CHAT GURU BK (ORTU)
+============================================================ -->
+<div id="page-chat-guru-bk-ortu" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">👨‍👩‍👧</div>
+          <div class="sidebar-name">Bpk. Santoso</div>
+          <div class="sidebar-role">Orang Tua · Anisa Rahayu</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-ortu')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('perkembangan-anak')"><i class="fa-solid fa-chart-line"></i> Perkembangan Anak</div>
+          <div class="sidebar-item" onclick="showPage('program-bk')"><i class="fa-solid fa-calendar-days"></i> Program BK</div>
+          <div class="sidebar-item active" onclick="showPage('chat-guru-bk-ortu')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-ortu')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">2</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Chat Guru BK</h3>
+            <p>Komunikasi dengan guru BK mengenai perkembangan Anisa.</p>
+          </div>
+          <div class="dash-welcome-icon">💬</div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-comment-dots"></i> Chat dengan Guru BK</h4>
+          <div id="guru-chat-messages-ortu" style="height:300px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:8px;padding:12px;margin-bottom:12px">
+            <div class="chat-bubble">Halo Bpk. Santoso, ada yang bisa saya bantu terkait Anisa?</div>
+            <div style="font-size:.7rem;color:var(--gray-400);margin-bottom:8px">Bu Siti · 10:30</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <input class="form-input" id="guru-chat-input-ortu" placeholder="Ketik pesan Anda..." style="font-size:.82rem;padding:8px 12px" />
+            <button class="btn btn-primary" onclick="sendGuruChatOrtu()" style="padding:8px 14px;font-size:.85rem"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: NOTIFIKASI (ORTU)
+============================================================ -->
+<div id="page-notifikasi-ortu" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">👨‍👩‍👧</div>
+          <div class="sidebar-name">Bpk. Santoso</div>
+          <div class="sidebar-role">Orang Tua · Anisa Rahayu</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-ortu')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('perkembangan-anak')"><i class="fa-solid fa-chart-line"></i> Perkembangan Anak</div>
+          <div class="sidebar-item" onclick="showPage('program-bk')"><i class="fa-solid fa-calendar-days"></i> Program BK</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru-bk-ortu')"><i class="fa-solid fa-comment-dots"></i> Chat Guru BK</div>
+          <div class="sidebar-item active" onclick="showPage('notifikasi-ortu')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">2</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Notifikasi</h3>
+            <p>Pesan dan pembaruan terkait Anisa.</p>
+          </div>
+          <div class="dash-welcome-icon">🔔</div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-bell"></i> Notifikasi</h4>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div><b>Laporan bulanan tersedia</b> – Laporan perkembangan Anisa bulan Mei sudah dapat diunduh.</div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot read"></div>
+            <div><b>Jadwal orang tua-guru</b> – Rapat orang tua-guru akan dilaksanakan pada tanggal 20 Juni.</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: DATA KASUS (GURUBK)
+============================================================ -->
+<div id="page-data-kasus" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🧑‍🏫</div>
+          <div class="sidebar-name">Siti Auliya R., M.Pd.</div>
+          <div class="sidebar-role">Guru BK</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-gurubk')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item active" onclick="showPage('data-kasus')"><i class="fa-solid fa-folder-open"></i> Data Kasus</div>
+          <div class="sidebar-item" onclick="showPage('instrumen-hasil')"><i class="fa-solid fa-file-waveform"></i> Instrumen & Hasil</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring-guru')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('analisis-data')"><i class="fa-solid fa-chart-pie"></i> Analisis Data Siswa</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru')"><i class="fa-solid fa-comment-dots"></i> Chat</div>
+          <div class="sidebar-item" onclick="showPage('jadwal-layanan')"><i class="fa-solid fa-calendar"></i> Jadwal Layanan</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-guru')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">5</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Data Kasus</h3>
+            <p>Kelola data kasus siswa yang sedang dalam bimbingan.</p>
+          </div>
+          <div class="dash-welcome-icon">📁</div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-folder-open"></i> Kasus Aktif</h4>
+          <p>Daftar kasus siswa akan ditampilkan di sini.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: INSTRUMEN & HASIL (GURUBK)
+============================================================ -->
+<div id="page-instrumen-hasil" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🧑‍🏫</div>
+          <div class="sidebar-name">Siti Auliya R., M.Pd.</div>
+          <div class="sidebar-role">Guru BK</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-gurubk')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('data-kasus')"><i class="fa-solid fa-folder-open"></i> Data Kasus</div>
+          <div class="sidebar-item active" onclick="showPage('instrumen-hasil')"><i class="fa-solid fa-file-waveform"></i> Instrumen & Hasil</div>
+          <div class="sidebar-item" onclick="showPage('konseling-daring-guru')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('analisis-data')"><i class="fa-solid fa-chart-pie"></i> Analisis Data Siswa</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru')"><i class="fa-solid fa-comment-dots"></i> Chat</div>
+          <div class="sidebar-item" onclick="showPage('jadwal-layanan')"><i class="fa-solid fa-calendar"></i> Jadwal Layanan</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-guru')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">5</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Instrumen & Hasil</h3>
+            <p>Kelola instrumen asesmen dan hasil evaluasi siswa.</p>
+          </div>
+          <div class="dash-welcome-icon">📊</div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-file-waveform"></i> Hasil Asesmen</h4>
+          <p>Hasil asesmen siswa akan ditampilkan di sini.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE: KONSELING DARING (GURUBK)
+============================================================ -->
+<div id="page-konseling-daring-guru" class="page">
+  <div style="padding-top:68px">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar">🧑‍🏫</div>
+          <div class="sidebar-name">Siti Auliya R., M.Pd.</div>
+          <div class="sidebar-role">Guru BK</div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-menu-label">Menu Utama</div>
+          <div class="sidebar-item" onclick="showPage('dash-gurubk')"><i class="fa-solid fa-house"></i> Dashboard</div>
+          <div class="sidebar-item" onclick="showPage('data-kasus')"><i class="fa-solid fa-folder-open"></i> Data Kasus</div>
+          <div class="sidebar-item" onclick="showPage('instrumen-hasil')"><i class="fa-solid fa-file-waveform"></i> Instrumen & Hasil</div>
+          <div class="sidebar-item active" onclick="showPage('konseling-daring-guru')"><i class="fa-solid fa-video"></i> Konseling Daring</div>
+          <div class="sidebar-item" onclick="showPage('analisis-data')"><i class="fa-solid fa-chart-pie"></i> Analisis Data Siswa</div>
+          <div class="sidebar-item" onclick="showPage('chat-guru')"><i class="fa-solid fa-comment-dots"></i> Chat</div>
+          <div class="sidebar-item" onclick="showPage('jadwal-layanan')"><i class="fa-solid fa-calendar"></i> Jadwal Layanan</div>
+          <div class="sidebar-item" onclick="showPage('notifikasi-guru')"><i class="fa-solid fa-bell"></i> Notifikasi <span class="sidebar-badge">5</span></div>
+          <div style="margin-top:24px;padding:0 12px">
+            <button class="btn btn-outline" onclick="showPage('home')" style="width:100%;justify-content:center;font-size:.82rem;padding:8px">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-welcome">
+          <div>
+            <h3>Konseling Daring</h3>
+            <p>Lakukan sesi konseling secara daring dengan siswa.</p>
+          </div>
+          <div class="dash-welcome-icon">📹</div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="fa-solid fa-video"></i> Sesi Konseling Aktif</h4>
+          <p>Sesi konseling daring akan ditampilkan di sini.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <div class="footer-logo-text">Care<span style="color:var(--rose)">Point</span></div>
+        <p class="footer-desc">Platform digital Bimbingan Konseling sekolah yang hadir untuk mendampingi setiap langkah perkembangan peserta didik menuju masa depan yang lebih cerah.</p>
+        <div class="footer-social">
+          <a><i class="fa-brands fa-instagram"></i></a>
+          <a><i class="fa-brands fa-facebook"></i></a>
+          <a><i class="fa-brands fa-youtube"></i></a>
+          <a><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Navigasi -->
+      <div class="footer-col">
+        <h5>Navigasi</h5>
+        <ul>
+          <li onclick="showPage('home')">Beranda</li>
+          <li onclick="showPage('layanan')">Layanan BK</li>
+          <li onclick="showPage('resources')">Resources</li>
+          <li onclick="showPage('tentang')">Tentang Kami</li>
+          <li onclick="showPage('login')">Login</li>
+        </ul>
+      </div>
+
+      <!-- Layanan -->
+      <div class="footer-col">
+        <h5>Layanan</h5>
+        <ul>
+          <li>Konseling Individual</li>
+          <li>Konseling Kelompok</li>
+          <li>Bimbingan Klasikal</li>
+          <li>Asesmen Psikologi</li>
+          <li>Chatbot BK</li>
+        </ul>
+      </div>
+
+      <!-- Kontak -->
+      <div class="footer-col">
+        <h5>Kontak</h5>
+        <ul>
+          <li><i class="fa-solid fa-location-dot" style="width:16px"></i> Jl. Dr. Setiabudi No.229, Bandung</li>
+          <li><i class="fa-solid fa-envelope" style="width:16px"></i> bk@carepoint.sch.id</li>
+          <li><i class="fa-solid fa-phone" style="width:16px"></i> +62 22 1234 5678</li>
+          <li><i class="fa-solid fa-clock" style="width:16px"></i> Senin–Jumat 08.00–16.00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 CarePoint. Hak cipta dilindungi.</span>
+      <span>Dibuat dengan ❤️ untuk dunia pendidikan Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+/* ===== PAGE MANAGEMENT ===== */
+let currentRole = null;
+
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  // Hide footer on dashboard pages
+  const dashPages = ['dash-siswa','dash-ortu','dash-gurubk','dash-guru','dash-kepsek'];
+  const footer = document.getElementById('main-footer');
+  footer.style.display = dashPages.includes(pageId) ? 'none' : 'block';
+
+  // Show target page
+  const target = document.getElementById('page-' + pageId);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Update nav active state
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === pageId);
+  });
+}
+
+/* ===== MOBILE NAV ===== */
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+
+/* ===== NAVBAR SCROLL ===== */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 300);
+});
+
+/* ===== ROLE LOGIN ===== */
+function selectRole(role, el) {
+  // Deselect all
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  currentRole = role;
+
+  const titles = {
+    siswa:  '🎒 Login sebagai Siswa',
+    ortu:   '👨‍👩‍👧 Login sebagai Orang Tua',
+    gurubk: '🧑‍🏫 Login sebagai Guru BK',
+    guru:   '📖 Login sebagai Guru',
+    kepsek: '🏫 Login sebagai Kepala Sekolah',
+  };
+  document.getElementById('login-form-title').textContent = titles[role];
+  document.getElementById('login-form-box').classList.add('visible');
+}
+
+function doLogin() {
+  if (!currentRole) return alert('Silakan pilih peran terlebih dahulu.');
+  const map = {
+    siswa: 'dash-siswa',
+    ortu: 'dash-ortu',
+    gurubk: 'dash-gurubk',
+    guru: 'dash-guru',
+    kepsek: 'dash-kepsek',
+  };
+  showPage(map[currentRole]);
+}
+
+/* ===== ACCORDION ===== */
+function toggleAccordion(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+  document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+/* ===== RESOURCES DATA & FILTER ===== */
+const resources = [
+  { cat:'materi', emoji:'📄', type:'Materi Edukasi', title:'Panduan Belajar Asik di SD', desc:'Tips sederhana untuk membuat belajar di rumah dan sekolah jadi lebih menyenangkan.' },
+  { cat:'materi', emoji:'📋', type:'Materi Edukasi', title:'Cara Belajar yang Cocok untukmu', desc:'Temukan cara belajar yang paling seru untukmu, seperti melalui gambar atau cerita.' },
+  { cat:'cita-cita', emoji:'💼', type:'Panduan Cita-cita', title:'Yuk Temukan Cita-citamu!', desc:'Cerita kegiatan seru agar anak SD bisa mulai mengenali hobi dan mimpi masa depan.' },
+  { cat:'cita-cita', emoji:'🗺️', type:'Panduan Cita-cita', title:'Profesi Seru yang Bisa Kamu Coba', desc:'Mengenal pekerjaan lewat permainan agar anak SD bisa punya banyak ide.' },
+  { cat:'mental', emoji:'🧠', type:'Kesehatan Emosi', title:'Tenang Saat Hari Pertama Sekolah', desc:'Tips sederhana untuk merasa lebih percaya diri saat bertemu teman baru.' },
+  { cat:'mental', emoji:'🌱', type:'Kesehatan Emosi', title:'Cara Merawat Hati dan Pikiran', desc:'Langkah mudah untuk jaga hati tetap ceria setiap hari.' },
+  { cat:'video', emoji:'🎬', type:'Video & Infografis', title:'Video Cerita: Belajar Tanpa Pusing', desc:'Video pendek yang menyenangkan untuk membantu anak SD semangat belajar.' },
+  { cat:'video', emoji:'📊', type:'Video & Infografis', title:'Infografis: Tips Belajar Ceria', desc:'Gambar menarik tentang cara belajar yang menyenangkan dan mudah diingat.' },
+  { cat:'dokumen', emoji:'📁', type:'Dokumentasi', title:'Panduan Orang Tua untuk Anak SD', desc:'Dokumen singkat bagi orang tua untuk mendampingi anak belajar dan berkembang.' },
+  { cat:'dokumen', emoji:'📑', type:'Dokumentasi', title:'Cara Menggunakan CarePoint SD', desc:'Panduan praktis agar anak dan keluarga bisa memakai platform dengan mudah.' },
+];
+
+const resColors = {
+  materi:  'rgba(247,202,201,.3)',
+  'cita-cita':  'rgba(146,168,209,.2)',
+  mental:  'rgba(247,202,201,.4)',
+  video:   'rgba(146,168,209,.3)',
+  dokumen: 'rgba(247,202,201,.2)',
+};
+
+function renderResources(filter) {
+  const grid = document.getElementById('resource-grid');
+  const items = filter === 'all' ? resources : resources.filter(r => r.cat === filter);
+  grid.innerHTML = items.map(r => `
+    <div class="resource-card">
+      <div class="resource-thumb" style="background:${resColors[r.cat]}">${r.emoji}</div>
+      <div class="resource-type">${r.type}</div>
+      <div class="resource-title">${r.title}</div>
+      <div class="resource-desc">${r.desc}</div>
+      <a class="service-link" style="margin-top:12px">Buka <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  `).join('');
+}
+
+function filterRes(cat, btn) {
+  document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderResources(cat);
+}
+
+// Initial render
+renderResources('all');
+
+/* ===== CHAT FUNCTIONS ===== */
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const messages = document.getElementById('chat-messages');
+  if (input.value.trim()) {
+    messages.innerHTML += `<div class="chat-bubble self">${input.value}</div>`;
+    input.value = '';
+    setTimeout(() => {
+      messages.innerHTML += `<div class="chat-bubble">Terima kasih atas pesan Anda. Saya akan membantu segera.</div>`;
+      messages.scrollTop = messages.scrollHeight;
+    }, 1000);
+  }
+}
+
+function sendGuruChat() {
+  const input = document.getElementById('guru-chat-input');
+  const messages = document.getElementById('guru-chat-messages');
+  if (input.value.trim()) {
+    messages.innerHTML += `<div class="chat-bubble self">${input.value}</div>`;
+    input.value = '';
+    setTimeout(() => {
+      messages.innerHTML += `<div class="chat-bubble">Baik, saya akan bantu. Silakan jelaskan lebih detail.</div>`;
+      messages.scrollTop = messages.scrollHeight;
+    }, 1000);
+  }
+}
+
+function sendGuruChatOrtu() {
+  const input = document.getElementById('guru-chat-input-ortu');
+  const messages = document.getElementById('guru-chat-messages-ortu');
+  if (input.value.trim()) {
+    messages.innerHTML += `<div class="chat-bubble self">${input.value}</div>`;
+    input.value = '';
+    setTimeout(() => {
+      messages.innerHTML += `<div class="chat-bubble">Baik Bpk, saya akan informasikan perkembangan Anisa.</div>`;
+      messages.scrollTop = messages.scrollHeight;
+    }, 1000);
+  }
+}
+
+/* ===== STAR RATING & COMMENTS DATA ===== */
+let currentRating = 0;
+let currentCommentRating = 0;
+let commentsData = [];
+let ratingsData = [];
+
+// Load from localStorage
+function loadData() {
+  const saved = localStorage.getItem('carepoint-comments');
+  const ratings = localStorage.getItem('carepoint-ratings');
+  if (saved) commentsData = JSON.parse(saved);
+  if (ratings) ratingsData = JSON.parse(ratings);
+  renderComments();
+  updateRatingStats();
+}
+
+// Set rating for website
+function setRating(val, event) {
+  currentRating = val;
+  document.querySelectorAll('#stars .star').forEach((s) => {
+    const sval = parseFloat(s.dataset.val);
+    s.classList.toggle('active', sval <= val);
+  });
+  const formatted = val.toString().replace('.', ',');
+  document.getElementById('rating-result').textContent = `Anda memberi rating ${formatted}/5`;
+}
+
+// Set rating for comment
+function setCommentRating(val) {
+  currentCommentRating = val;
+  document.querySelectorAll('#comment-rating-input .star-input').forEach((s) => {
+    const sval = parseFloat(s.dataset.val);
+    s.classList.toggle('active', sval <= val);
+  });
+  const formatted = val.toString().replace('.', ',');
+  const labels = ['', 'Sangat Kurang', 'Kurang', 'Cukup Baik', 'Baik', 'Luar Biasa!'];
+  const baseRating = Math.floor(val);
+  const label = labels[baseRating] || labels[5];
+  const halfText = val % 1 >= 0.5 ? ' (setengah)' : '';
+  document.getElementById('comment-rating-label').textContent = `${formatted} - ${label}${halfText}`;
+}
+
+// Update rating stats
+function updateRatingStats() {
+  if (ratingsData.length === 0) {
+    document.getElementById('rating-avg').textContent = '5,0';
+    document.getElementById('rating-stars-display').textContent = '★★★★★';
+    document.getElementById('rating-count').textContent = '(0 penilaian)';
+    return;
+  }
+  
+  const avg = (ratingsData.reduce((a, b) => a + b, 0) / ratingsData.length).toFixed(1);
+  const avgFormatted = avg.replace('.', ',');
+  const fullStars = Math.floor(avg);
+  const hasHalf = avg % 1 >= 0.5 ? '½' : '';
+  
+  document.getElementById('rating-avg').textContent = avgFormatted;
+  document.getElementById('rating-stars-display').textContent = '★'.repeat(fullStars) + hasHalf + '☆'.repeat(Math.max(0, 5 - fullStars - (hasHalf ? 1 : 0)));
+  document.getElementById('rating-count').textContent = `(${ratingsData.length} penilaian)`;
+}
+
+// Submit comment
+function submitComment() {
+  const name = document.getElementById('comment-name').value.trim();
+  const text = document.getElementById('comment-text').value.trim();
+  if (!name || !text) { 
+    alert('Mohon isi nama dan komentar Anda.'); 
+    return; 
+  }
+  if (currentCommentRating === 0) {
+    alert('Mohon berikan rating untuk komentar Anda.');
+    return;
+  }
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+
+  const comment = {
+    id: Date.now(),
+    name: name,
+    text: text,
+    rating: currentCommentRating,
+    date: dateStr
+  };
+
+  commentsData.unshift(comment);
+  ratingsData.push(currentCommentRating);
+  
+  localStorage.setItem('carepoint-comments', JSON.stringify(commentsData));
+  localStorage.setItem('carepoint-ratings', JSON.stringify(ratingsData));
+
+  document.getElementById('comment-name').value = '';
+  document.getElementById('comment-text').value = '';
+  currentCommentRating = 0;
+  document.querySelectorAll('#comment-rating-input .star-input').forEach(s => s.classList.remove('active'));
+  document.getElementById('comment-rating-label').textContent = 'Belum ada rating';
+
+  renderComments();
+  updateRatingStats();
+}
+
+// Render comments
+function renderComments() {
+  const list = document.getElementById('comment-list');
+  list.innerHTML = commentsData.map(c => {
+    const fullStars = Math.floor(c.rating);
+    const hasHalf = c.rating % 1 >= 0.5;
+    const starsDisplay = '★'.repeat(fullStars) + (hasHalf ? '½' : '') + '☆'.repeat(Math.max(0, 5 - fullStars - (hasHalf ? 1 : 0)));
+    const ratingFormatted = c.rating.toString().replace('.', ',');
+    return `
+    <div class="comment-entry" data-id="${c.id}">
+      <div class="comment-header">
+        <div>
+          <div class="comment-author">${escapeHtml(c.name)}</div>
+          <div class="comment-time">${c.date}</div>
+        </div>
+        <div class="comment-rating">${starsDisplay} <span style="font-size:.75rem;color:var(--gray-600)">${ratingFormatted}</span></div>
+      </div>
+      <p style="margin-bottom:8px">${escapeHtml(c.text)}</p>
+      <div class="comment-actions">
+        <button class="comment-btn" onclick="editComment(${c.id})"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+        <button class="comment-btn delete" onclick="deleteComment(${c.id})"><i class="fa-solid fa-trash"></i> Hapus</button>
+      </div>
+    </div>
+  `;
+  }).join('');
+}
+
+// Edit comment
+function editComment(id) {
+  const comment = commentsData.find(c => c.id === id);
+  if (!comment) return;
+  
+  document.getElementById('comment-name').value = comment.name;
+  document.getElementById('comment-text').value = comment.text;
+  setCommentRating(comment.rating);
+  
+  deleteComment(id);
+}
+
+// Delete comment
+function deleteComment(id) {
+  const idx = commentsData.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  
+  const comment = commentsData[idx];
+  commentsData.splice(idx, 1);
+  
+  const ratingIdx = ratingsData.indexOf(comment.rating);
+  if (ratingIdx > -1) ratingsData.splice(ratingIdx, 1);
+  
+  localStorage.setItem('carepoint-comments', JSON.stringify(commentsData));
+  localStorage.setItem('carepoint-ratings', JSON.stringify(ratingsData));
+  
+  renderComments();
+  updateRatingStats();
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Initialize on page load
+loadData();
+
+// Hover effect for stars
+document.querySelectorAll('#stars .star').forEach((star) => {
+  star.addEventListener('mouseenter', () => {
+    const val = parseFloat(star.dataset.val);
+    document.querySelectorAll('#stars .star').forEach((s) => {
+      s.style.color = parseFloat(s.dataset.val) <= val ? '#f4a900' : 'var(--gray-200)';
+    });
+  });
+  star.addEventListener('mouseleave', () => {
+    document.querySelectorAll('#stars .star').forEach((s) => {
+      s.style.color = parseFloat(s.dataset.val) <= currentRating ? '#f4a900' : 'var(--gray-200)';
+    });
+  });
+});
+
+document.querySelectorAll('#comment-rating-input .star-input').forEach((star) => {
+  star.addEventListener('mouseenter', () => {
+    const val = parseFloat(star.dataset.val);
+    document.querySelectorAll('#comment-rating-input .star-input').forEach((s) => {
+      s.style.color = parseFloat(s.dataset.val) <= val ? '#f4a900' : 'var(--gray-200)';
+    });
+  });
+  star.addEventListener('mouseleave', () => {
+    document.querySelectorAll('#comment-rating-input .star-input').forEach((s) => {
+      s.style.color = parseFloat(s.dataset.val) <= currentCommentRating ? '#f4a900' : 'var(--gray-200)';
+    });
+  });
+});
+</script>
+
+</body>
+</html>
+
